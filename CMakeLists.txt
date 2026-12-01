@@ -32,7 +32,17 @@ set(BASIC_SOURCES
     sylar/basic/address.cc
     sylar/basic/socket.cc
     sylar/basic/tool.cc
-    sylar/basic/lock.cc
+    sylar/basic/sync/lock.cc
+    sylar/basic/sync/signal.cc
+)
+
+# 同步模块
+file(GLOB_RECURSE SYNC_SOURCES_FIND
+    "sylar/sync/*.cc"
+)
+
+set(BASIC_SYNC
+    ${SYNC_SOURCES_FIND}
 )
 
 # 协议模块

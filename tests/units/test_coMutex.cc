@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include "basic/lock.hpp"
+#include "../../sylar/basic/sync/lock.hpp"
 #include "basic/log.h"
 #include "basic/timer/timer.hpp"
 #include "coroutine/corobase.h"

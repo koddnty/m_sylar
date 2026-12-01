@@ -43,6 +43,7 @@ public:
 
     Task<bool> runner();
     inline void cancel() { m_is_canceled = true; }     // 取消定时器
+    void restart();     // TODO 实现定时器真正停止检测，避免重复注册定时器
 
 private:
     uint64_t next();                                // 更新当前任务下一个执行时间点，并返回下一个执行时间点

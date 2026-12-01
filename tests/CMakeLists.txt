@@ -13,6 +13,11 @@ add_dependencies(unit_tests sylar)
 target_link_libraries(unit_tests Catch2::Catch2WithMain sylar ${LIB_LIB})
 
 
+# Signal(计数信号量) 简单测试(非Catch2, 独立可执行)
+add_executable(signal_test sync/signal.cc)
+add_dependencies(signal_test sylar)
+target_link_libraries(signal_test sylar ${LIB_LIB})
+
 # 新定时器模块测试
 add_executable(test_new_timer test_timer.cc)
 add_dependencies(test_new_timer sylar)
@@ -136,4 +141,6 @@ target_link_libraries(taskTimeoutCoro20_test sylar ${LIB_LIB})
 
 # 协程锁测试见 tests/units/test_coMutex.cc, 由 unit_tests 聚合运行
 
+
+# 普通任务限时执行测试
 

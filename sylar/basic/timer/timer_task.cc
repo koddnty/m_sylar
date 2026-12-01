@@ -1,5 +1,7 @@
 #include "timer_task.hpp"
 
+#include "timer.hpp"
+
 
 namespace m_sylar {
 
@@ -24,6 +26,14 @@ Task<bool> TimeTask::runner() {
     }
     next();
     co_return rt;
+}
+
+void TimeTask::restart() {
+    if (!m_is_canceled) {
+        return;
+    }
+    m_is_canceled = false;
+    TimeManager::getInstance()->addTimer(shared_from_this());
 }
 
 uint64_t TimeTask::next() {
